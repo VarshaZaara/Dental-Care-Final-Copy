@@ -34,7 +34,7 @@ if (empty($_SESSION['admin_logged_in'])) {
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5 4 53 55' fill='none'%3E%3Cpath d='M27 16C20 16 17 22 18 30C19 37 22 49 25 55C26.8 58.2 29.5 56.5 31 50C32.5 43.5 34.2 40.5 37 40.5C39.8 40.5 41.5 43.5 43 50C44.5 56.5 47.2 58.2 49 55C52 49 55 37 56 30C57 22 54 16 47 16C42.5 16 39.8 18.5 37 18.5C34.2 18.5 31.5 16 27 16Z' fill='%23ffffff' stroke='%23AD56C4' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 9C14.6 13.4 16.6 15.4 21 16C16.6 16.6 14.6 18.6 14 23C13.4 18.6 11.4 16.6 7 16C11.4 15.4 13.4 13.4 14 9Z' fill='%23FF8DA1'/%3E%3Cpath d='M23 5C23.3 7.5 24.5 8.7 27 9C24.5 9.3 23.3 10.5 23 13C22.7 10.5 21.5 9.3 19 9C21.5 8.7 22.7 7.5 23 5Z' fill='%23FF8DA1'/%3E%3Cpath d='M10 23C10.3 25.5 11.5 26.7 14 27C11.5 27.3 10.3 28.5 10 31C9.7 28.5 8.5 27.3 6 27C8.5 26.7 9.7 25.5 10 23Z' fill='%23FF8DA1'/%3E%3C/svg%3E">
 
  
-  <style>
+<style>
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -49,6 +49,7 @@ body {
 
 .container {
   max-width: 820px;
+  width: 100%;
   margin: 0 auto;
   background: #ffffff;
   padding: 30px;
@@ -63,13 +64,19 @@ body {
 
 .top-bar {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
   border-bottom: 2px solid #e5e7eb;
-  padding-bottom: 16px;
+  padding-bottom: 18px;
   margin-bottom: 20px;
+}
+
+.clinic-title {
+  width: 100%;
+  text-align: center;
 }
 
 .clinic-title h1 {
@@ -88,9 +95,19 @@ body {
 
 .top-bar-actions {
   display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.actions-left,
+.actions-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .btn {
@@ -125,10 +142,6 @@ body {
 }
 
 .btn:hover,
-.btn-tamil:hover,
-.top-bar-actions a:nth-child(2):hover,
-.btn-admin:hover,
-.top-bar-actions a:nth-child(3):hover,
 .btn-submit:hover {
   opacity: 0.95;
   background-color: #98F516 !important;
@@ -266,25 +279,12 @@ input:focus, textarea:focus {
     max-width: 540px;
     padding: 24px 20px;
   }
-  .top-bar {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 14px;
-  }
-  .clinic-title {
-    width: 100%;
-    text-align: center;
-  }
   .top-bar-actions {
-    width: 100%;
     justify-content: center;
     gap: 8px;
   }
   .top-bar-actions .btn {
-    width: auto;
-    padding: 8px 14px;
+    padding: 8px 12px;
     font-size: 12.5px;
   }
   .form-grid {
@@ -317,19 +317,6 @@ input:focus, textarea:focus {
     padding: 20px 16px;
     border-radius: 12px;
   }
-  .top-bar {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 14px;
-    padding-bottom: 18px;
-    margin-bottom: 20px;
-  }
-  .clinic-title {
-    width: 100%;
-    text-align: center;
-  }
   .clinic-title h1 {
     font-size: 21px;
     letter-spacing: 0.4px;
@@ -338,6 +325,10 @@ input:focus, textarea:focus {
     font-size: 13px;
     color: #4b5563;
     margin-top: 4px;
+  }
+  .actions-left,
+  .actions-right {
+    display: contents;
   }
   .top-bar-actions {
     display: grid;
@@ -355,13 +346,6 @@ input:focus, textarea:focus {
     border-radius: 8px;
     white-space: nowrap;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
-  }
-  .top-bar-actions .btn:nth-child(3) {
-    grid-column: span 2;
-    width: 160px !important;
-    margin: 2px auto 0;
-    padding: 8px 14px;
-    font-size: 12px;
   }
   .form-grid {
     grid-template-columns: 1fr;
@@ -446,19 +430,20 @@ input:focus, textarea:focus {
     font-size: 13.5px;
   }
 }
-
-
 </style>
+
 </head>
 <body>
 
   <div class="container">
-    <div class="top-bar">
-    <div class="clinic-title">
-      <h1>Prem's Dental Care</h1>
-      <p>Consent Form for Dental Surgery</p>
-    </div>
-    <div class="top-bar-actions">
+   <div class="top-bar">
+  <div class="clinic-title">
+    <h1>Prem's Dental Care</h1>
+    <p>Consent Form for Dental Surgery</p>
+  </div>
+  
+  <div class="top-bar-actions">
+    <div class="actions-left">
       <a href="prems-dental-care-consent-form-en.pdf" 
          download="Prems-Dental-Care-Consent-Form-English.pdf" 
          class="btn btn-download">
@@ -470,13 +455,23 @@ input:focus, textarea:focus {
          style="background-color: #0f766e;">
         Download PDF (தமிழ்)
       </a>
+    </div>
+
+    <div class="actions-right">
       <a href="admin.php" 
          class="btn btn-download" 
          style="background-color: #475569;">
         Admin Portal
       </a>
+      <a href="admin.php?logout=1" 
+         class="btn btn-download" 
+         style="background-color: #dc2626;"
+         onclick="return confirm('Are you sure you want to log out?');">
+        Logout
+      </a>
     </div>
   </div>
+</div>
 
 
 
