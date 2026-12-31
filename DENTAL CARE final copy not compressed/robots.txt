@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /server/
+Disallow: /PHPMailer/
+
+Sitemap: https://premsdentalcare.in/sitemap.xml

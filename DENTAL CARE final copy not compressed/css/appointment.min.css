@@ -1,0 +1,938 @@
+/* =========================================================
+   PREM'S DENTAL CARE — APPOINTMENTS PAGE STYLES
+   Complete 6-Breakpoint Responsive System + Scroll Reveal & Button Glow
+   ========================================================= */
+
+/* =========================================================
+   GLOBAL FONT FAMILIES
+   ========================================================= */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+h1, h2, h3,
+.contact-eyebrow {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* =========================================================
+   KEYFRAMES (HERO, BUTTON SHINE & GLOW)
+   ========================================================= */
+@keyframes heroTextRise {
+  0% {
+    opacity: 0;
+    transform: translateY(42px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes btnShineSweep {
+  0% {
+    left: -75%;
+  }
+  55%,
+  100% {
+    left: 135%;
+  }
+}
+
+@keyframes btnGlowPulse {
+  0%,
+  100% {
+    box-shadow: 0 8px 20px rgba(173, 20, 87, 0.28),
+                0 0 0 0 rgba(173, 86, 196, 0.35);
+  }
+  50% {
+    box-shadow: 0 10px 28px rgba(173, 20, 87, 0.45),
+                0 0 18px 3px rgba(173, 86, 196, 0.4);
+  }
+}
+
+/* =========================================================
+   SCROLL REVEAL ANIMATIONS
+   ========================================================= */
+/* 1. Whole-page text: Bottom to Top */
+html.js-reveal .reveal-up {
+  opacity: 0 !important;
+  transform: translateY(48px) !important;
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: opacity, transform;
+}
+
+html.js-reveal .reveal-up.is-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* 2. Left Booking Form Card */
+html.js-reveal .reveal-from-left {
+  opacity: 0 !important;
+  transform: translateX(-60px) !important;
+  transition: opacity 1.25s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: opacity, transform;
+}
+
+html.js-reveal .reveal-from-left.is-visible {
+  opacity: 1 !important;
+  transform: translateX(0) !important;
+}
+
+/* 3. Multi-column Cards & Clinic Location/Hours Items: Slide Right-to-Left one by one */
+html.js-reveal .grid-3 .card,
+html.js-reveal .booking-list .booking-item {
+  opacity: 0 !important;
+  transform: translateX(95px) !important;
+  transition: opacity 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s ease,
+              border-color 0.25s ease !important;
+  will-change: opacity, transform;
+}
+
+html.js-reveal .grid-3 .card.is-visible,
+html.js-reveal .booking-list .booking-item.is-visible {
+  opacity: 1 !important;
+  transform: translateX(0) !important;
+}
+
+html.js-reveal .grid-3 .card.is-visible:hover,
+html.js-reveal .booking-list .booking-item.is-visible:hover {
+  transform: translateY(-5px) !important;
+  transition-delay: 0s !important;
+}
+
+/* Inner card text rises Bottom-to-Top after card slides in */
+html.js-reveal .grid-3 .card h3,
+html.js-reveal .grid-3 .card p,
+html.js-reveal .grid-3 .card .btn-outline {
+  opacity: 0 !important;
+  transform: translateY(28px) !important;
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+html.js-reveal .grid-3 .card.is-visible h3 {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  transition-delay: 0.32s !important;
+}
+
+html.js-reveal .grid-3 .card.is-visible p,
+html.js-reveal .grid-3 .card.is-visible .btn-outline {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  transition-delay: 0.48s !important;
+}
+
+/* Instant reset when scrolling back up so top-to-down scroll always replays */
+html.js-reveal .reveal-reset,
+html.js-reveal .reveal-reset * {
+  transition: none !important;
+  transition-delay: 0s !important;
+}
+
+/* =========================================================
+   1. UNIFIED 50PX CONTAINER & EYEBROW HEADERS
+   ========================================================= */
+.contact-container {
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 50px;
+  padding-right: 50px;
+  box-sizing: border-box;
+}
+
+.contact-eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--purple-deep, #4C1D95);
+  background: linear-gradient(135deg, #f3e4f9 0%, #ffe6ee 100%);
+  border: 1px solid rgba(173, 86, 196, 0.25);
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+/* =========================================================
+   2. HERO BANNER WITH OVERLAID TEXT (600PX DESKTOP HEIGHT)
+   ========================================================= */
+.contact-hero {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  height: 600px;
+  min-height: 600px;
+  overflow: hidden;
+  display: block;
+  background: linear-gradient(90deg, #f3e8fa 0%, #ebd8f7 55%, #e5cef4 100%);
+  border-bottom: 1.5px solid #FFC2BA;
+}
+
+.contact-hero-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  width: auto !important;
+  height: 100% !important;
+  max-width: none !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: contain;
+  object-position: right center;
+  z-index: 1;
+}
+
+.contact-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+    90deg,
+    #f3e8fa 0%,
+    #f3e8fa 42%,
+    rgba(243, 232, 250, 0.75) 54%,
+    rgba(243, 232, 250, 0) 68%
+  );
+}
+
+.contact-hero .contact-container {
+  width: 100%;
+  max-width: 680px;
+  margin-left: 4%;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.contact-hero .contact-eyebrow {
+  margin-left: auto;
+  margin-right: auto;
+  animation: heroTextRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both !important;
+}
+
+.contact-hero h1 {
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  font-weight: 800;
+  color: #AD1457;
+  line-height: 1.14;
+  text-align: center;
+  letter-spacing: -0.025em;
+  max-width: 640px;
+  margin: 0 auto 14px;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.9);
+  animation: heroTextRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both !important;
+}
+
+.contact-hero-sub {
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  font-weight: 600;
+  text-align: center;
+  color: var(--purple-deep, #4C1D95);
+  line-height: 1.65;
+  max-width: 600px;
+  margin: 0 auto;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.95);
+  animation: heroTextRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both !important;
+}
+
+/* =========================================================
+   3. SECTIONS, 2-COLUMN FORM & 3-COLUMN GRID
+   ========================================================= */
+.section {
+  padding: 64px 0;
+  overflow-x: hidden;
+}
+
+.bg-light {
+  background-color: #fff5f7;
+}
+
+.section.bg-light {
+  padding-top: 36px;
+}
+
+.appointments-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1.5px solid #FFC2BA;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 4px 16px rgba(173, 86, 196, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+  border-color: #FF9CE9;
+  box-shadow: 0 10px 24px rgba(173, 86, 196, 0.14);
+}
+
+.card h3 {
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: #AD1457;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+/* =========================================================
+   BUTTONS: SHINE SWEEP + RADIANT GLOW EFFECT
+   ========================================================= */
+.contact-form button[type="submit"],
+.contact-form .btn-primary,
+.card .btn-outline {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.45s ease,
+              background-color 0.3s ease,
+              color 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.contact-form button[type="submit"]::after,
+.contact-form .btn-primary::after,
+.card .btn-outline::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -75%;
+  width: 45%;
+  height: 140%;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-24deg);
+  z-index: 2;
+  pointer-events: none;
+  animation: btnShineSweep 3.4s infinite ease-in-out;
+}
+
+.contact-form button[type="submit"],
+.contact-form .btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px auto 0;
+  background: linear-gradient(135deg, #4C1D95 0%, #AD1457 100%);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  animation: btnGlowPulse 3s infinite ease-in-out;
+}
+
+.contact-form button[type="submit"]:hover,
+.contact-form .btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(173, 20, 87, 0.5),
+              0 0 22px 4px rgba(255, 141, 161, 0.55);
+}
+
+.card .btn-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin: 16px auto 0;
+  gap: 8px;
+  box-shadow: 0 6px 16px rgba(173, 86, 196, 0.14);
+}
+
+.card .btn-outline:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 24px rgba(173, 20, 87, 0.36),
+              0 0 18px 3px rgba(255, 141, 161, 0.42);
+}
+
+.card .btn-outline .btn-arrow {
+  font-size: 1.92em;
+  line-height: 1;
+display: inline-block;
+transition: transform 0.2s ease;
+}
+.card .btn-outline:hover .btn-arrow {
+transform: translateX(4px);
+}
+/* =========================================================
+4. WHATSAPP BOOKING FORM & CUSTOM TIME SLOT DROPDOWN
+========================================================= */
+.contact-form label {
+display: block;
+font-size: 0.88rem;
+font-weight: 600;
+color: #4C1D95;
+margin-bottom: 6px;
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+width: 100%;
+padding: 11px 14px;
+margin-bottom: 16px;
+border: 1.5px solid #FFC2BA;
+border-radius: 8px;
+font-size: 0.94rem;
+font-family: inherit;
+color: #0f172a;
+background-color: #ffffff;
+box-sizing: border-box;
+resize: vertical;
+transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+outline: none;
+border-color: #AD56C4;
+box-shadow: 0 0 0 3px rgba(173, 86, 196, 0.18);
+}
+.form-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 14px;
+}
+/* Inline Validation Errors */
+.form-error {
+display: block;
+font-size: 0.78rem;
+font-weight: 800;
+color: #dc2626;
+margin-top: -10px;
+margin-bottom: 12px;
+min-height: 16px;
+}
+.contact-form input.is-invalid,
+.contact-form select.is-invalid,
+.contact-form textarea.is-invalid {
+border-color: #dc2626 !important;
+background-color: #fff5f5 !important;
+box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+}
+/* Custom Scrollable Time Slot Dropdown */
+.custom-time-select {
+position: relative;
+width: 100%;
+margin-bottom: 16px;
+}
+.time-select-trigger {
+width: 100%;
+padding: 11px 12px 11px 14px;
+border: 1.5px solid #FFC2BA;
+border-radius: 8px;
+font-size: 0.94rem;
+font-family: inherit;
+color: #0f172a;
+background-color: #ffffff;
+display: flex;
+align-items: center;
+justify-content: space-between;
+cursor: pointer;
+box-sizing: border-box;
+transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.time-select-trigger:focus,
+.custom-time-select.open .time-select-trigger {
+outline: none;
+border-color: #AD56C4;
+box-shadow: 0 0 0 3px rgba(173, 86, 196, 0.18);
+}
+.time-chevron {
+width: 12px;
+height: 12px;
+stroke: #0f172a;
+stroke-width: 2.3;
+transition: transform 0.2s ease;
+flex-shrink: 0;
+margin-right: 2px;
+}
+.custom-time-select.open .time-chevron {
+transform: rotate(180deg);
+}
+.custom-time-select.is-invalid .time-select-trigger {
+border-color: #dc2626 !important;
+background-color: #fff5f5 !important;
+box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+}
+.time-options-list {
+display: none;
+position: absolute;
+top: calc(100% + 4px);
+left: 0;
+width: 100%;
+max-height: 185px;
+overflow-y: scroll;
+overscroll-behavior: contain;
+-webkit-overflow-scrolling: touch;
+background: #ffffff;
+border: 1.5px solid #AD56C4;
+border-radius: 8px;
+box-shadow: 0 10px 24px rgba(173, 86, 196, 0.22);
+list-style: none;
+padding: 4px 0;
+margin: 0;
+z-index: 9999;
+}
+.custom-time-select.open .time-options-list {
+display: block;
+}
+.time-options-list li {
+padding: 10px 14px;
+font-size: 0.94rem;
+color: #0f172a;
+cursor: pointer;
+transition: background-color 0.15s ease, color 0.15s ease;
+}
+.time-options-list li:hover {
+background-color: #fff5f7;
+color: #AD1457;
+}
+.time-options-list li.selected {
+background-color: #AD56C4;
+color: #ffffff;
+font-weight: 600;
+}
+/* Custom Wide Scrollbar */
+.time-options-list::-webkit-scrollbar {
+width: 25px;
+}
+.time-options-list::-webkit-scrollbar-track {
+background: #fff5f7;
+border-left: 1px solid #FFC2BA;
+border-radius: 0 8px 8px 0;
+}
+.time-options-list::-webkit-scrollbar-thumb {
+background: #AD1457;
+border-radius: 8px;
+border: 3px solid #fff5f7;
+min-height: 45px;
+}
+.time-options-list::-webkit-scrollbar-thumb:hover {
+background: #880E4F;
+}
+.time-options-list::-webkit-scrollbar-button {
+display: none;
+}
+/* =========================================================
+5. RIGHT COLUMN: CLINIC LOCATION & HOURS CARDS
+========================================================= */
+.booking-list {
+display: flex;
+flex-direction: column;
+gap: 14px;
+}
+.booking-item {
+background: #fff5f7;
+border: 1px solid #FFC2BA;
+border-left: 4px solid #AD56C4;
+border-radius: 10px;
+padding: 14px 16px;
+}
+.booking-item:hover {
+border-left-color: #AD1457;
+box-shadow: 0 8px 20px rgba(173, 86, 196, 0.12);
+}
+.booking-item strong {
+display: flex;
+align-items: center;
+gap: 8px;
+font-size: 0.98rem;
+color: #0f172a;
+margin-bottom: 4px;
+}
+.booking-item span {
+display: block;
+font-size: 0.88rem;
+color: #334155;
+line-height: 1.5;
+}
+.booking-item small {
+display: block;
+font-size: 0.8rem;
+color: #AD56C4;
+font-weight: 600;
+margin-top: 4px;
+}
+.card > p,
+.booking-item span {
+text-align: justify;
+text-justify: inter-word;
+hyphens: none;
+}
+/* =========================================================
+7. FORM INPUT WIDTH CONTROL (DESKTOP & MOBILE)
+========================================================= */
+#pageAppointmentForm {
+width: 100%;
+max-width: 440px !important;
+margin: 0 auto !important;
+}
+#pageAppointmentForm input,
+#pageAppointmentForm select,
+#pageAppointmentForm textarea,
+#pageAppointmentForm .form-row,
+#pageAppointmentForm .custom-time-select,
+#pageAppointmentForm .time-select-trigger {
+width: 100% !important;
+max-width: 100% !important;
+box-sizing: border-box !important;
+}
+/* =========================================================
+6. COMPLETE 6-BREAKPOINT RESPONSIVE SYSTEM (+ MICRO SUB-TIER)
+• Micro (<= 380px)        : iPhone SE, small Android phones
+• 1. xs (< 576px)         : Standard smartphones (portrait)
+• 2. sm (576px–767.98px)  : Large phones (landscape), small tablets
+• 3. md (768px–991.98px)  : iPad Mini, iPad Air, tablets (portrait)
+• 4. lg (992px–1199.98px) : iPad Pro, Nest Hub (1024px), small laptops
+• 5. xl (1200px–1399.98px): Standard 13"–15" laptops
+• 6. xxl (>= 1400px)      : Desktop monitors, 2K/4K wide screens
+========================================================= */
+/* Shared Tablet & Mobile Stack (<= 991.98px) */
+@media (max-width: 991.98px) {
+.contact-hero {
+height: auto;
+min-height: 360px;
+}
+.contact-hero-bg {
+width: 100% !important;
+height: 100% !important;
+object-fit: cover;
+object-position: right center;
+opacity: 1 !important;
+}
+.contact-hero-overlay {
+position: relative;
+padding: 44px 0;
+background: transparent !important;
+}
+.contact-hero .contact-container {
+max-width: 100%;
+margin-left: auto;
+margin-right: auto;
+}
+.appointments-grid {
+grid-template-columns: 1fr;
+gap: 24px;
+}
+}
+/* 1. xs (< 576px) : Standard smartphones (portrait) */
+@media (max-width: 575.98px) {
+.contact-container {
+padding-left: 16px;
+padding-right: 16px;
+}
+.contact-hero {
+min-height: 290px;
+}
+.contact-hero-overlay {
+padding: 36px 0;
+}
+.contact-eyebrow {
+font-size: 0.7rem;
+padding: 5px 12px;
+letter-spacing: 0.06em;
+}
+.contact-hero h1 {
+font-size: 1.85rem;
+}
+.contact-hero-sub {
+font-size: 0.92rem;
+line-height: 1.55;
+}
+.section {
+padding: 40px 0;
+}
+.section.bg-light {
+padding-top: 28px;
+}
+.grid-3 {
+grid-template-columns: 1fr;
+gap: 22px;
+}
+.form-row {
+grid-template-columns: 1fr;
+gap: 18px;
+}
+.card {
+padding: 20px 16px;
+border-radius: 12px;
+}
+.card h3 {
+font-size: 1.12rem;
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea,
+.time-select-trigger {
+padding: 10px 12px;
+font-size: 0.92rem;
+margin-bottom: 12px;
+}
+.custom-time-select {
+margin-bottom: 0;
+}
+.contact-form button[type="submit"],
+.contact-form .btn-primary,
+.card .btn-outline {
+display: flex !important;
+align-items: center !important;
+justify-content: center !important;
+width: fit-content !important;
+max-width: 100% !important;
+margin: 14px auto 0 !important;
+padding: 9px 18px !important;
+font-size: 0.85rem !important;
+border-radius: 10px !important;
+}
+.card .btn-outline .btn-arrow {
+font-size: 1.3em !important;
+}
+#pageAppointmentForm {
+max-width: 92% !important;
+}
+}
+/* MICRO SUB-TIER (<= 380px) : iPhone SE, small Android phones */
+@media (max-width: 380px) {
+.contact-container {
+padding-left: 12px;
+padding-right: 12px;
+}
+.contact-hero {
+min-height: 260px;
+}
+.contact-hero-overlay {
+padding: 28px 0;
+}
+.contact-eyebrow {
+font-size: 0.64rem;
+padding: 4px 10px;
+letter-spacing: 0.04em;
+}
+.contact-hero h1 {
+font-size: 1.55rem;
+text-align: center;
+}
+.contact-hero-sub {
+font-size: 0.85rem;
+}
+.card {
+padding: 16px 12px;
+}
+.booking-item {
+padding: 12px;
+}
+.booking-item strong {
+font-size: 0.92rem;
+text-align: center;
+}
+.booking-item span {
+font-size: 0.83rem;
+}
+}
+/* 2. sm (576px–767.98px) : Large phones (landscape), small tablets */
+@media (min-width: 576px) and (max-width: 767.98px) {
+.contact-container {
+padding-left: 24px;
+padding-right: 24px;
+}
+.contact-hero {
+min-height: 320px;
+}
+.contact-hero-overlay {
+padding: 40px 0;
+}
+.section {
+padding: 48px 0;
+}
+.section.bg-light {
+padding-top: 32px;
+}
+.grid-3 {
+grid-template-columns: 1fr;
+gap: 22px;
+}
+.form-row {
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+}
+.card {
+padding: 24px 20px;
+}
+.contact-form button[type="submit"],
+.contact-form .btn-primary,
+.card .btn-outline {
+display: flex !important;
+align-items: center !important;
+justify-content: center !important;
+width: fit-content !important;
+max-width: 100% !important;
+margin: 14px auto 0 !important;
+padding: 9px 18px !important;
+font-size: 0.85rem !important;
+border-radius: 10px !important;
+}
+.card .btn-outline .btn-arrow {
+font-size: 1.3em !important;
+}
+}
+/* 3. md (768px–991.98px) : iPad Mini, iPad Air, tablets (portrait) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+.contact-container {
+padding-left: 32px;
+padding-right: 32px;
+}
+.contact-hero h1 {
+font-size: 2.35rem;
+}
+.section {
+padding: 52px 0;
+}
+.grid-3 {
+grid-template-columns: repeat(2, 1fr);
+gap: 20px;
+}
+.card {
+padding: 24px;
+}
+}
+/* 4. lg (992px–1199.98px) : iPad Pro, Nest Hub (1024px), small laptops */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+.contact-container {
+padding-left: 36px;
+padding-right: 36px;
+}
+.contact-hero {
+height: 520px;
+min-height: 520px;
+}
+.contact-hero .contact-container {
+max-width: 560px;
+margin-left: 2%;
+}
+.contact-hero h1 {
+font-size: 2.65rem;
+}
+.appointments-grid {
+grid-template-columns: 1.15fr 0.85fr;
+gap: 22px;
+}
+.grid-3 {
+grid-template-columns: repeat(3, 1fr);
+gap: 20px;
+}
+.card {
+padding: 24px;
+}
+}
+/* 5. xl (1200px–1399.98px) : Standard 13"–15" laptops */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+.contact-container {
+padding-left: 48px;
+padding-right: 48px;
+}
+.contact-hero {
+height: 600px;
+min-height: 600px;
+}
+.contact-hero .contact-container {
+max-width: 680px;
+margin-left: 3%;
+}
+.appointments-grid {
+grid-template-columns: 1.15fr 0.85fr;
+gap: 28px;
+}
+.grid-3 {
+grid-template-columns: repeat(3, 1fr);
+gap: 24px;
+}
+}
+/* 6. xxl (>= 1400px) : Desktop monitors, 2K/4K wide screens */
+@media (min-width: 1400px) {
+.contact-container {
+max-width: 1440px;
+padding-left: 50px;
+padding-right: 50px;
+}
+.contact-hero {
+height: 600px;
+min-height: 600px;
+}
+.contact-hero-overlay .contact-container {
+max-width: 740px;
+margin-left: max(4%, calc((100vw - 1440px) / 2));
+}
+.contact-hero h1 {
+font-size: 3.35rem;
+}
+.contact-hero-sub {
+font-size: 1.1rem;
+}
+.appointments-grid {
+grid-template-columns: 1.15fr 0.85fr;
+gap: 32px;
+}
+.grid-3 {
+grid-template-columns: repeat(3, 1fr);
+gap: 28px;
+}
+.card {
+padding: 32px;
+}
+}
+@media (prefers-reduced-motion: reduce) {
+html.js-reveal .reveal-up,
+html.js-reveal .reveal-from-left,
+html.js-reveal .grid-3 .card,
+html.js-reveal .grid-3 .card *,
+html.js-reveal .booking-list .booking-item,
+.contact-hero .contact-eyebrow,
+.contact-hero h1,
+.contact-hero-sub,
+.contact-form button[type="submit"],
+.contact-form .btn-primary,
+.contact-form button[type="submit"]::after,
+.contact-form .btn-primary::after,
+.card .btn-outline::after {
+animation: none !important;
+transition: none !important;
+opacity: 1 !important;
+transform: none !important;
+}
+}
