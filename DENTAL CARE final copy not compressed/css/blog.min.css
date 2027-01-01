@@ -158,6 +158,18 @@ html.js-reveal .service-item-card p {
               transform 1s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
+.pillar-card p,
+.service-item-card p,
+.blog-lead,
+.blog-faq-box details p {
+  text-align: justify !important;
+  text-justify: inter-word;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+
+
 html.js-reveal .pillar-card.is-visible h3,
 html.js-reveal .service-item-card.is-visible h3 {
   opacity: 1 !important;
@@ -218,7 +230,7 @@ html.js-reveal .reveal-reset * {
   overflow: hidden;
   display: flex;
   align-items: center;
-  /* background: linear-gradient(90deg, #f3e8fa 0%, #ebd8f7 55%, #e5cef4 100%); */
+  background: linear-gradient(90deg, #e9d5f5 0%, #f3e6fa 52%, #fce7f3 100%);
   border-bottom: 1.5px solid var(--peach-border);
 }
 
@@ -234,8 +246,8 @@ html.js-reveal .reveal-reset * {
   object-fit: contain;
   object-position: right center;
   z-index: 1;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 32%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 32%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.85) 22%, #000 38%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.85) 22%, #000 38%);
 }
 
 .blog-hero-overlay {
@@ -247,41 +259,53 @@ html.js-reveal .reveal-reset * {
   display: flex;
   align-items: center;
   box-sizing: border-box;
-  background: transparent;
+  background: linear-gradient(
+    90deg,
+    rgba(233, 213, 245, 0.96) 0%,
+    rgba(243, 230, 250, 0.88) 44%,
+    rgba(243, 230, 250, 0) 64%
+  );
 }
 
 .blog-hero .blog-container {
+  width: 100%;
+  max-width: 660px;
+  margin-left: clamp(120px, 15vw, 230px);
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  padding-left: clamp(50px, 8vw, 140px);
+  align-items: center;
+  text-align: center;
 }
+
 
 .blog-category-pill {
   display: inline-block;
   padding: 6px 16px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #f3e4f9 0%, #ffe6ee 100%);
+  background: rgba(255, 255, 255, 0.75);
   border: 1px solid rgba(173, 86, 196, 0.28);
   color: var(--purple-deep);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  margin-bottom: 14px;
+  margin: 0 auto 14px;
   animation: heroTextRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 
 .blog-hero h1 {
-  font-size: clamp(1.85rem, 3.2vw, 2.8rem);
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
   font-weight: 800;
   color: var(--magenta-accent);
   line-height: 1.18;
   letter-spacing: -0.025em;
-  max-width: 640px;
-  margin: 0 0 16px;
-  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.9);
+  max-width: 620px;
+  margin: 0 auto 16px;
+  text-align: center;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.85);
   animation: heroTextRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
 }
 
@@ -289,18 +313,22 @@ html.js-reveal .reveal-reset * {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--purple-deep);
-  max-width: 640px;
-  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.95);
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.9);
   animation: heroTextRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
 }
 
 .blog-meta-bar strong {
   font-weight: 800;
 }
+
 
 /* =========================================================
    3. FULL-WIDTH EDITORIAL ARTICLE & INTRO SPLIT
@@ -445,6 +473,7 @@ color: var(--text-body);
 line-height: 1.7;
 max-width: 800px;
 margin: 0 auto 24px;
+text-align: justify;
 }
 /* =========================================================
 4. COMFORT TECHNOLOGY PILLARS (UNIFORM 3-COLUMN GRID)
@@ -602,6 +631,11 @@ border-radius: 999px;
 .service-item-wide h3 {
 margin: 0 0 8px;
 }
+
+
+
+
+
 /* =========================================================
 6. FAQ ACCORDION (RIGHT-TO-LEFT SLIDE & POLISHED CARDS)
 ========================================================= */
@@ -659,8 +693,14 @@ list-style: none;
 display: flex;
 justify-content: space-between;
 align-items: center;
-gap: 12px;
-transition: color 0.2s ease;
+/* gap: 12px;
+transition: color 0.2s ease; */
+ gap: 14px;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: none;
+  -webkit-hyphens: none;
+  transition: color 0.2s ease;
 }
 .blog-faq-box summary:hover {
 color: var(--magenta-accent);
@@ -695,6 +735,7 @@ border-top: 1px dashed rgba(173, 86, 196, 0.25);
 font-size: 0.93rem;
 color: var(--text-body);
 line-height: 1.65;
+text-align: justify;
 animation: faqAnswerReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 /* =========================================================
@@ -750,7 +791,22 @@ text-align: center;
 }
 
 
-/* Buttons with Shine Sweep & Glow */
+.clinic-address,
+.clinic-hours,
+.explore-card p {
+  font-size: 0.94rem;
+  color: var(--text-body);
+  line-height: 1.65;
+  margin: 0 0 14px;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+
+
+
 /* Buttons with Shine Sweep & Glow */
 .sidebar-btn-call,
 .sidebar-btn-whatsapp {
@@ -942,9 +998,6 @@ transform: translateY(-2px);
 • 6. xxl (>= 1400px)      : Desktop monitors, 2K/4K wide screens
 ========================================================= */
 /* Shared Tablet & Mobile Stack (<= 991.98px) */
-@media (max-width: 991.98px) {
-
-
   @media (max-width: 991.98px) {
   .blog-hero {
     height: auto;
@@ -966,19 +1019,6 @@ transform: translateY(-2px);
     background: rgba(255, 255, 255, 0.35) !important;
   }
 
-/* .blog-hero {
-height: auto;
-min-height: 340px;
-}
-.blog-hero-bg {
-width: 100% !important;
-height: 100% !important;
-object-fit: cover;
-object-position: center 35%;
-opacity: 0.3;
--webkit-mask-image: none;
-mask-image: none;
-} */
 .blog-hero .blog-container {
 align-items: center;
 text-align: center;
@@ -1164,4 +1204,70 @@ transition: none !important;
 opacity: 1 !important;
 transform: none !important;
 }
+}
+
+
+/* Shared Tablet & Mobile Stack (<= 991.98px) */
+@media (max-width: 991.98px) {
+  /* Center wrapped eyebrow pills cleanly */
+  .eyebrow,
+  .badge {
+    display: table !important;
+    width: fit-content !important;
+    max-width: 92% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Add clean breathing room above/below image in Feature Split section */
+  .feature-split-section .feature-split-frame {
+    order: 3 !important;
+    width: 100% !important;
+    margin: 12px 0 24px !important;
+  }
+
+  .feature-split-section .feature-split-text h2 {
+    order: 2 !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin-bottom: 14px !important;
+  }
+}
+
+/* 1. xs (< 576px): Standard smartphones (portrait) */
+@media (max-width: 575.98px) {
+  /* Clean, balanced mobile alignment for the 4-step protocol cards */
+  .steps-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+
+  .step-card {
+    padding: 22px 14px 4px !important;
+    text-align: center !important;
+  }
+
+  .step-card h3 {
+    font-size: 1.12rem !important;
+    text-align: center !important;
+    margin-bottom: 10px !important;
+  }
+
+  .step-card p {
+    font-size: 0.92rem !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+    text-align-last: center !important;
+    max-width: 340px !important;
+    margin: 0 auto 8px !important;
+  }
+
+  /* Clean mobile alignment for FAQ summary questions */
+  .faq-block summary {
+    font-size: 0.95rem !important;
+    text-align: left !important;
+    gap: 12px !important;
+  }
 }

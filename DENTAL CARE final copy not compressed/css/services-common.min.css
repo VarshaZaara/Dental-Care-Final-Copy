@@ -1197,7 +1197,7 @@ border-color: rgba(173, 20, 87, 0.32) !important;
 background: linear-gradient(135deg, #ffffff 0%, #fff7fb 100%) !important;
 box-shadow: 0 14px 32px rgba(173, 20, 87, 0.1) !important;
 }
-.faq-block summary {
+/* .faq-block summary {
 list-style: none !important;
 cursor: pointer !important;
 font-size: 1.03rem !important;
@@ -1209,7 +1209,26 @@ align-items: center !important;
 gap: 18px !important;
 line-height: 1.45 !important;
 transition: color 0.25s ease !important;
+} */
+
+.faq-block summary {
+  list-style: none !important;
+  cursor: pointer !important;
+  font-size: 1.03rem !important;
+  font-weight: 700 !important;
+  color: var(--purple-dark) !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 18px !important;
+  line-height: 1.45 !important;
+  text-align: justify !important;
+  text-justify: inter-word !important;
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+  transition: color 0.25s ease !important;
 }
+
 .faq-block summary::-webkit-details-marker {
 display: none !important;
 }

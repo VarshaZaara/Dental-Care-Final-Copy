@@ -372,10 +372,25 @@ html.js-reveal .reveal-reset * {
   width: fit-content;
   margin: 16px auto 0;
   gap: 8px;
-  box-shadow: 0 6px 16px rgba(173, 86, 196, 0.14);
+  /* box-shadow: 0 6px 16px rgba(173, 86, 196, 0.14); */
+   background: linear-gradient(135deg, var(--purple-deep) 0%, var(--magenta-accent) 100%);
+  border: 2px solid #ffffff;
+  border-radius: 14px;
+  color: var(--white);
 }
 
+/* .card .btn-outline:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 24px rgba(173, 20, 87, 0.36),
+              0 0 18px 3px rgba(255, 141, 161, 0.42);
+} */
+
+
 .card .btn-outline:hover {
+ background:#ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 14px;
+  color:#4C1D95;
   transform: translateY(-3px) scale(1.02);
   box-shadow: 0 10px 24px rgba(173, 20, 87, 0.36),
               0 0 18px 3px rgba(255, 141, 161, 0.42);

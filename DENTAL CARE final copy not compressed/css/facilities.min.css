@@ -1,6 +1,6 @@
 /* ==========================================================================
-   PREM'S DENTAL CARE — SERVICES & TREATMENTS PAGE STYLES
-   Complete 6-Breakpoint Responsive System + About-Page Scroll Reveal
+   PREM'S DENTAL CARE — SERVICES & FACILITIES PAGE STYLES
+   Complete 6-Breakpoint Responsive System + Scroll Reveal & Button Glow
    ========================================================================== */
 
 /* ==========================================================================
@@ -80,9 +80,9 @@ h3,
   }
 }
 
-/* =========================================================
-   SCROLL REVEAL ANIMATIONS (EXACT ABOUT PAGE STYLE)
-   ========================================================= */
+/* ==========================================================================
+   SCROLL REVEAL ANIMATIONS
+   ========================================================================== */
 .reveal-up {
   opacity: 0;
   transform: translateY(36px);
@@ -96,7 +96,6 @@ h3,
   transform: translateY(0);
 }
 
-/* First & Second Images below banner: Right-to-Left Slide (Matches .bento-photo-card) */
 .editorial-figure,
 .aside-figure,
 .feature-split-frame {
@@ -116,7 +115,6 @@ h3,
   transform: translateX(0);
 }
 
-/* Cards, Process Steps & FAQs: Right-to-Left Slide */
 .service-card,
 .implant-step-item,
 .step-card,
@@ -150,16 +148,15 @@ h3,
   transition-delay: 0s !important;
 }
 
-/* Instant reset when scrolling back up */
 .reveal-reset,
 .reveal-reset * {
   transition: none !important;
   transition-delay: 0s !important;
 }
 
-/* =========================================================
+/* ==========================================================================
    LAYOUT & HERO SECTIONS
-   ========================================================= */
+   ========================================================================== */
 html,
 body {
   overflow-x: clip !important;
@@ -374,16 +371,19 @@ body {
   font-size: 0.8rem !important;
   font-weight: 800 !important;
   color: var(--purple-dark) !important;
-white-space: nowrap !important;
+  white-space: nowrap !important;
 }
+
 .service-hero .trust-pills span:last-child {
-border-right: none !important;
-margin-right: 0 !important;
-padding-right: 0 !important;
+  border-right: none !important;
+  margin-right: 0 !important;
+  padding-right: 0 !important;
 }
+
 .hero-img-banner {
-position: relative;
-height: 390px;
+  position: relative;
+
+  height: 390px;
 overflow: hidden;
 background-color: var(--bg-lilac);
 border-bottom: 1.5px solid var(--peach-border);
@@ -446,29 +446,29 @@ margin: 0 4px !important;
 color: var(--purple-dark) !important;
 font-weight: 800 !important;
 }
-/* =========================================================
+/* ==========================================================================
 TYPOGRAPHY & SHARED CONTENT BLOCKS
-========================================================= */
+========================================================================== */
 .text-center {
 text-align: center;
 }
 .eyebrow {
-display: inline-block !important;
+display: table !important;
 width: fit-content !important;
-max-width: max-content !important;
+max-width: 92% !important;
 align-self: center !important;
-margin-left: auto !important;
-margin-right: auto !important;
+margin: 0 auto 14px !important;
 font-size: 0.78rem !important;
 font-weight: 800 !important;
 letter-spacing: 0.1em !important;
 text-transform: uppercase !important;
+text-align: center !important;
+line-height: 1.45 !important;
 color: var(--purple-deep) !important;
 background: linear-gradient(135deg, #f3e4f9 0%, #ffe6ee 100%) !important;
 border: 1px solid rgba(173, 86, 196, 0.25) !important;
 padding: 5px 14px !important;
 border-radius: 999px !important;
-margin-bottom: 14px !important;
 }
 .section-header {
 margin-bottom: 48px;
@@ -524,9 +524,9 @@ color: var(--text-body) !important;
 color: var(--purple-dark) !important;
 font-weight: 700 !important;
 }
-/* =========================================================
+/* ==========================================================================
 BUTTONS: SHINE SWEEP + RADIANT GLOW EFFECT
-========================================================= */
+========================================================================== */
 .service-hero .btn,
 .section .btn,
 .section .btn-full,
@@ -638,9 +638,9 @@ box-shadow: 0 10px 24px rgba(173, 20, 87, 0.4),
 .service-explore-strip .btn-outline:hover::before {
 width: 100%;
 }
-/* =========================================================
+/* ==========================================================================
 TWO-COLUMN EDITORIAL & SIDEBAR LAYOUT
-========================================================= */
+========================================================================== */
 .section {
 padding: 80px 0 !important;
 background-color: #ffffff !important;
@@ -801,9 +801,9 @@ text-align: center;
 .clinical-review-note strong {
 color: var(--purple-deep);
 }
-/* =========================================================
+/* ==========================================================================
 AEO SUMMARY HIGHLIGHT BOX
-========================================================= */
+========================================================================== */
 .section.aeo-highlight {
 padding: 72px 0 !important;
 background: linear-gradient(135deg, #fff5f7 0%, #fce7f3 100%) !important;
@@ -832,9 +832,9 @@ text-align-last: center !important;
 .aeo-summary-box p:last-child {
 margin-bottom: 0 !important;
 }
-/* =========================================================
+/* ==========================================================================
 5-STEP IMPLANT PROCESS & 4-STEP WORKFLOW
-========================================================= */
+========================================================================== */
 .section.implant-process-section {
 padding: 80px 0 !important;
 background: linear-gradient(180deg, #faf6fb 0%, #f3e8fa 100%) !important;
@@ -914,9 +914,9 @@ max-width: 215px !important;
 margin: 0 auto !important;
 text-align: center !important;
 }
-/* =========================================================
+/* ==========================================================================
 TECHNOLOGY & SERVICE FEATURE CARDS (2-COLUMN GRID)
-========================================================= */
+========================================================================== */
 .section.bg-light {
 padding: 80px 0 !important;
 background: linear-gradient(180deg, #f4ebfb 0%, #eadcf7 100%) !important;
@@ -1034,9 +1034,9 @@ margin: 0 auto;
 text-align: justify;
 text-align-last: center;
 }
-/* =========================================================
+/* ==========================================================================
 FEATURE SPLIT SECTION (PATIENT SAFETY & TECHNOLOGY)
-========================================================= */
+========================================================================== */
 .feature-split-section {
 background-color: #ffffff !important;
 padding: 80px 0 !important;
@@ -1099,9 +1099,9 @@ transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
 .feature-split-frame:hover img {
 transform: scale(1.03) !important;
 }
-/* =========================================================
+/* ==========================================================================
 CLINICAL COMPARISON TABLE
-========================================================= */
+========================================================================== */
 .section.bg-light + .section {
 background-color: #fffafc !important;
 }
@@ -1109,7 +1109,7 @@ background-color: #fffafc !important;
 overflow-x: auto;
 }
 .comparison-wrapper .eyebrow {
-display: block !important;
+display: table !important;
 width: fit-content !important;
 margin: 0 auto 14px !important;
 text-align: center !important;
@@ -1154,9 +1154,9 @@ color: var(--purple-dark);
 .clinical-table tbody tr:hover td {
 background-color: rgba(243, 228, 249, 0.35);
 }
-/* =========================================================
+/* ==========================================================================
 FAQ ACCORDION & EXPLORE STRIP
-========================================================= */
+========================================================================== */
 .section.faq-section,
 .section.bg-light + .section + .section.bg-light {
 background: linear-gradient(180deg, #fdf4f7 0%, #fff9fb 100%) !important;
@@ -1314,7 +1314,7 @@ border-color: transparent !important;
 color: #ffffff !important;
 transform: translateY(-2px) !important;
 }
-/* =========================================================
+/* ==========================================================================
 COMPLETE 6-BREAKPOINT RESPONSIVE SYSTEM (+ MICRO SUB-TIER)
 • Micro (<= 380px)        : iPhone SE, small Android phones
 • 1. xs (< 576px)         : Standard smartphones (portrait)
@@ -1323,7 +1323,7 @@ COMPLETE 6-BREAKPOINT RESPONSIVE SYSTEM (+ MICRO SUB-TIER)
 • 4. lg (992px–1199.98px) : iPad Pro, Nest Hub (1024px), small laptops
 • 5. xl (1200px–1399.98px): Standard 13"–15" laptops
 • 6. xxl (>= 1400px)      : Desktop monitors, 2K/4K wide screens
-========================================================= */
+========================================================================== */
 /* Shared Tablet & Mobile Stack (<= 991.98px) */
 @media (max-width: 991.98px) {
 .two-col-layout {
@@ -1348,12 +1348,12 @@ margin-bottom: 4px !important;
 order: 2 !important;
 width: 100% !important;
 text-align: center !important;
-margin-bottom: 8px !important;
+margin-bottom: 14px !important;
 }
 .feature-split-section .feature-split-frame {
 order: 3 !important;
 width: 100% !important;
-margin: 4px 0 8px !important;
+margin: 12px 0 24px !important;
 }
 .feature-split-section .feature-split-text p {
 order: 4 !important;
@@ -1436,10 +1436,30 @@ padding: 0 !important;
 .feature-split-section {
 padding: 48px 0 !important;
 }
-.section.implant-process-section .implant-steps-row,
-.steps-grid {
+.section.implant-process-section .implant-steps-row {
 grid-template-columns: 1fr !important;
 gap: 24px;
+}
+.steps-grid {
+grid-template-columns: 1fr !important;
+gap: 20px !important;
+}
+.step-card {
+padding: 22px 14px 4px !important;
+text-align: center !important;
+}
+.step-card h3 {
+font-size: 1.12rem !important;
+text-align: center !important;
+margin-bottom: 10px !important;
+}
+.step-card p {
+font-size: 0.92rem !important;
+line-height: 1.6 !important;
+text-align: center !important;
+text-align-last: center !important;
+max-width: 340px !important;
+margin: 0 auto 8px !important;
 }
 .section.bg-light .services-grid {
 display: grid !important;
@@ -1500,7 +1520,9 @@ margin-bottom: 2px !important;
 padding: 16px 18px !important;
 }
 .faq-block summary {
-font-size: 0.98rem !important;
+font-size: 0.95rem !important;
+text-align: left !important;
+gap: 12px !important;
 }
 .faq-block details p {
 padding-right: 0;
@@ -1521,6 +1543,7 @@ font-size: 1.52rem !important;
 .eyebrow {
 font-size: 0.7rem !important;
 padding: 5px 12px !important;
+text-align: center !important;
 }
 .service-hero .hero-lead,
 .hero-banner-sub {
@@ -1754,9 +1777,9 @@ max-width: 640px !important;
 height: 410px !important;
 }
 }
-/* =========================================================
+/* ==========================================================================
 REDUCED MOTION ACCESSIBILITY
-========================================================= */
+========================================================================== */
 @media (prefers-reduced-motion: reduce) {
 .reveal-up,
 .editorial-figure,
